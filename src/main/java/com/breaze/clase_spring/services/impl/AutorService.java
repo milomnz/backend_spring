@@ -52,4 +52,12 @@ public class AutorService implements IAutorService {
                 });
     }
 
+    @Override
+    public boolean eliminarAutor(Long id){
+        return this.autorRepository.findById(id)
+                .map(autorEncontrado -> {
+                    autorRepository.delete(autorEncontrado);
+                    return true;
+                }).orElse(false);
+    }
 }

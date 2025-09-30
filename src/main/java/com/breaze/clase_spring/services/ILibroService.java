@@ -9,4 +9,5 @@ public interface ILibroService {
     public Libro crearLibro(Libro libro);
     public List<Libro> obtenerLibros();
     public Optional<Libro> actualizarParcialmente(Long id, Libro libro);
+    public boolean eliminarLibro(Long id);
 }

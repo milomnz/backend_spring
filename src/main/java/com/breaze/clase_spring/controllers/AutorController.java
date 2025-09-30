@@ -64,6 +64,16 @@ public class AutorController {
                 .orElse(ResponseEntity.notFound().build());
     }
 
+    /**
+     * Endpoint para eliminar el autor
+     * @param id del Autor a eliminar
+     * @return verdadero si se elimina correctamente el autor
+     */
+    @DeleteMapping("/eliminar/{id}")
+    public boolean eliminarAutor(@PathVariable Long id){
+        return this.autorService.eliminarAutor(id);
+    }
+
 
 
 

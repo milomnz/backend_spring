@@ -32,4 +32,13 @@ public class LibroService implements ILibroService {
     public Optional<Libro> actualizarParcialmente(Long id, Libro libro) {
         return Optional.empty();
     }
+
+    @Override
+    public boolean eliminarLibro(Long id) {
+        return this.libroRepository.findById(id)
+                .map(libroEncontrado -> {
+                    this.libroRepository.delete(libroEncontrado);
+                    return true;
+                }).orElse(false);
+    }
 }
